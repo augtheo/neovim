@@ -92,7 +92,17 @@
         in
         {
           default = pkgs.mkShell {
-            packages = [ pkgs.stylua pkgs.selene pkgs.pre-commit ];
+            packages = [
+              pkgs.stylua
+              pkgs.selene
+              pkgs.pre-commit
+              pkgs.nixpkgs-fmt
+              pkgs.deadnix
+              pkgs.statix
+              pkgs.taplo
+              pkgs.markdownlint-cli
+              pkgs.direnv
+            ];
           };
         }
       );

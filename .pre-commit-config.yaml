@@ -15,6 +15,38 @@ repos:
         types: [lua]
         pass_filenames: false
         args: [lua/, init.lua, after/]
+      - id: nixpkgs-fmt
+        name: nixpkgs-fmt
+        description: Format Nix files with nixpkgs-fmt
+        entry: nixpkgs-fmt
+        language: system
+        types: [nix]
+      - id: deadnix
+        name: deadnix
+        description: Remove unused Nix bindings
+        entry: deadnix
+        language: system
+        types: [nix]
+      - id: statix
+        name: statix
+        description: Lint Nix structure and logic
+        entry: statix check
+        language: system
+        types: [nix]
+        pass_filenames: false
+        args: [.]
+      - id: taplo
+        name: taplo
+        description: Format TOML files with taplo
+        entry: taplo format
+        language: system
+        types: [toml]
+      - id: markdownlint
+        name: markdownlint
+        description: Lint Markdown files
+        entry: markdownlint
+        language: system
+        types: [markdown]
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
@@ -22,3 +54,10 @@ repos:
       - id: end-of-file-fixer
       - id: check-added-large-files
       - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-case-conflict
+      - id: check-symlinks
+      - id: mixed-line-ending
+        args: [--fix=lf]
