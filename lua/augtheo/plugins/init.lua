@@ -5,6 +5,7 @@ nixInfo.lze.load({
 	{ import = "augtheo.plugins.completion" },
 	{ import = "augtheo.plugins.lualine" },
 	{ import = "augtheo.plugins.markdown-preview" },
+	{ import = "augtheo.plugins.mini-icons" },
 	{ import = "augtheo.plugins.mini-files" },
 	{ import = "augtheo.plugins.mini-utils" },
 	{ import = "augtheo.plugins.ai" },

@@ -25,7 +25,11 @@ return {
 		require("lualine").setup({
 			options = {
 				icons_enabled = false,
-				theme = "catppuccin-nvim",
+				-- "auto" derives colors from whichever colorscheme is active
+				-- (see settings.colorscheme in module.nix) instead of hardcoding
+				-- one theme, so switching colorschemes doesn't leave lualine
+				-- mismatched.
+				theme = "auto",
 				component_separators = "",
 				section_separators = "",
 				disabled_filetypes = { "alpha" },

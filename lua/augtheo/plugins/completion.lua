@@ -44,6 +44,13 @@ return {
 				keymap = {
 					preset = "default",
 				},
+				-- deep-merged with blink's defaults, so this only overrides the
+				-- kinds augtheo.icons.kind_icons defines and falls back to
+				-- blink's built-ins for the rest (keeps a single icon source
+				-- of truth instead of two divergent kind-icon sets)
+				appearance = {
+					kind_icons = require("augtheo.icons").kind_icons,
+				},
 				cmdline = {
 					enabled = true,
 					completion = {

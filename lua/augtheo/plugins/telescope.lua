@@ -174,7 +174,6 @@ return {
 		-- colorscheme = "",
 		load = function(name)
 			vim.cmd.packadd(name)
-			vim.cmd.packadd("nvim-web-devicons")
 			vim.cmd.packadd("telescope-fzf-native.nvim")
 			vim.cmd.packadd("telescope-ui-select.nvim")
 		end,

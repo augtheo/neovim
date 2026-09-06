@@ -1,15 +1,6 @@
 local icons = require("augtheo.icons")
-local signs = {
 
-	{ name = "DiagnosticSignError", text = icons.diagnostics.Error },
-	{ name = "DiagnosticSignWarn", text = icons.diagnostics.Warn },
-	{ name = "DiagnosticSignHint", text = icons.diagnostics.Hint },
-	{ name = "DiagnosticSignInfo", text = icons.diagnostics.Info },
-}
-
-for _, sign in ipairs(signs) do
-	vim.fn.sign_define(sign.name, { texthl = sign.name, text = sign.text, numhl = "" })
-end
+local severity = vim.diagnostic.severity
 
 local config = {
 	virtual_text = {
@@ -17,8 +8,17 @@ local config = {
 		suffix = " ",
 		severity = { min = vim.diagnostic.severity.WARN },
 	},
+	-- `vim.diagnostic.config`'s signs table wants `text` keyed by the
+	-- severity constant (vim.diagnostic.severity.*). It does not read
+	-- legacy `sign_define`-registered signs at all, so without this,
+	-- Neovim silently falls back to its built-in "E"/"W"/"I"/"H" letters.
 	signs = {
-		active = signs,
+		text = {
+			[severity.ERROR] = icons.diagnostics.Error,
+			[severity.WARN] = icons.diagnostics.Warn,
+			[severity.HINT] = icons.diagnostics.Hint,
+			[severity.INFO] = icons.diagnostics.Info,
+		},
 	},
 	update_in_insert = true,
 	underline = false,

@@ -26,7 +26,9 @@ return {
 				},
 			},
 			lsp = {
-				signature = { enabled = true },
+				-- disabled: blink.cmp owns signature help (see plugins/completion.lua)
+				-- to avoid duplicate popups
+				signature = { enabled = false },
 				hover = { enabled = true },
 				documentation = {
 					opts = {

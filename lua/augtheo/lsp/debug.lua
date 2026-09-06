@@ -22,6 +22,21 @@ require("lze").load({
 			local dap = require("dap")
 			local dapui = require("dapui")
 			local languages = require("augtheo.languages")
+			local dap_icons = require("augtheo.icons").dap
+
+			-- Wire up the Nerd Font sign icons defined in augtheo.icons.dap
+			-- (previously authored but never applied, so nvim-dap fell back
+			-- to its plain-text default signs like "B").
+			vim.api.nvim_set_hl(0, "DapStoppedLine", { default = true, link = "CursorLine" })
+			for name, sign in pairs(dap_icons) do
+				local text, texthl, linehl = sign[1], sign[2], sign[3]
+				vim.fn.sign_define("Dap" .. name, {
+					text = text,
+					texthl = texthl,
+					linehl = linehl,
+					numhl = texthl,
+				})
+			end
 
 			languages.setup_dap()
 
@@ -48,15 +63,15 @@ require("lze").load({
 				icons = { expanded = "▾", collapsed = "▸", current_frame = "*" },
 				controls = {
 					icons = {
-						pause = "⏸",
-						play = "▶",
-						step_into = "⏎",
-						step_over = "⏭",
-						step_out = "⏮",
-						step_back = "b",
-						run_last = "▶▶",
-						terminate = "⏹",
-						disconnect = "⏏",
+						pause = "",
+						play = "",
+						step_into = "",
+						step_over = "",
+						step_out = "",
+						step_back = "",
+						run_last = "",
+						terminate = "",
+						disconnect = "",
 					},
 				},
 			})

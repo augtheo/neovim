@@ -12,10 +12,6 @@ return {
 			-- schedule so it runs after VimEnter
 			vim.schedule(function()
 				vim.cmd.colorscheme(nixInfo("catppuccin", "settings", "colorscheme"))
-				vim.schedule(function()
-					-- catppuccin mocha mauve
-					vim.cmd([[hi LineNr guifg=#cba6f7]])
-				end)
 			end)
 		end,
 	},
@@ -55,6 +51,13 @@ return {
 			end
 			require("catppuccin").setup({
 				flavour = "mocha",
+				-- palette-derived so it survives a flavour switch (mocha ->
+				-- frappe/macchiato/latte), unlike a hardcoded hex value.
+				highlight_overrides = {
+					all = function(colors)
+						return { LineNr = { fg = colors.mauve } }
+					end,
+				},
 				integrations = {
 					blink_cmp = true,
 					gitsigns = true,

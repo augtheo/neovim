@@ -1,10 +1,9 @@
 inputs:
-{
-  config,
-  wlib,
-  lib,
-  pkgs,
-  ...
+{ config
+, wlib
+, lib
+, pkgs
+, ...
 }:
 {
   imports = [ wlib.wrapperModules.neovim ];
@@ -170,6 +169,7 @@ inputs:
       neotest-go
     ];
     extraPackages = with pkgs; [
+      go
       gopls
       gotools
       go-tools
@@ -285,11 +285,10 @@ inputs:
       luasnip
       colorful-menu-nvim
       mini-files
+      mini-icons
       alpha-nvim
-      nvim-web-devicons
       lualine-nvim
 
-      mini-diff
       mini-surround
       mini-align
       mini-bracketed
@@ -327,14 +326,14 @@ inputs:
     {
       # When this module is ran in an inner list,
       # this will contain `config` of the parent spec
-      parentSpec ? null,
-      # and this will contain `options`
+      parentSpec ? null
+    , # and this will contain `options`
       # otherwise they will be `null`
-      parentOpts ? null,
-      parentName ? null,
-      # and then config from this one, as normal
-      config,
-      # and the other module arguments.
+      parentOpts ? null
+    , parentName ? null
+    , # and then config from this one, as normal
+      config
+    , # and the other module arguments.
       ...
     }:
     {
