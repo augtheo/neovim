@@ -73,3 +73,4 @@ vim.o.timeoutlen = 300
 vim.o.completeopt = "menu,preview,noselect"
 
 vim.opt.cursorline = true -- highlight the current line
+vim.o.winborder = "single"

@@ -10,14 +10,14 @@ return {
 						vim.keymap.set(mode, l, r, { buffer = bufnr, desc = desc })
 					end
 
-					map("n", "]c", function()
+					map("n", "]h", function()
 						if vim.wo.diff then
 							vim.cmd.normal({ "]c", bang = true })
 						else
 							gs.nav_hunk("next")
 						end
 					end, "Next hunk")
-					map("n", "[c", function()
+					map("n", "[h", function()
 						if vim.wo.diff then
 							vim.cmd.normal({ "[c", bang = true })
 						else
@@ -86,7 +86,7 @@ return {
 			{ "<leader>gos", "<cmd>Octo search<cr>", desc = "Search" },
 		},
 		after = function()
-			require("octo").setup()
+			require("octo").setup({ picker = "snacks" })
 		end,
 	},
 }

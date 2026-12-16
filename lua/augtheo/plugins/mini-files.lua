@@ -8,12 +8,12 @@ return {
 			end
 		end
 
-		vim.keymap.set("n", "<leader>ee", minifiles_toggle, { desc = "Open in current working directory" })
-
-		vim.keymap.set("n", "<leader>ef", function()
+		vim.keymap.set("n", "<leader>e", function()
 			local path = vim.bo.buftype ~= "nofile" and vim.api.nvim_buf_get_name(0) or nil
 			minifiles_toggle(path)
-		end, { desc = "Open in directory of current file" })
+		end, { desc = "Explorer (current file)" })
+
+		vim.keymap.set("n", "<leader>E", minifiles_toggle, { desc = "Explorer (cwd)" })
 
 		local map_split = function(buf_id, lhs, direction)
 			local rhs = function()
@@ -40,7 +40,7 @@ return {
 
 		local run_system = function()
 			local path = require("mini.files").get_fs_entry().path
-			vim.fn.jobstart({ "xdg-open", path }, { detach = true })
+			vim.ui.open(path)
 		end
 
 		vim.api.nvim_create_autocmd("User", {

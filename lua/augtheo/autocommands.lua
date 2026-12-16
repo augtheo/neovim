@@ -25,8 +25,6 @@ vim.api.nvim_create_autocmd({ "VimResized" }, {
 	end,
 })
 
-vim.cmd([[autocmd User TelescopeFindPre hi! link NormalNC Normal]])
-
 -- [[ Pick up changes made outside nvim (e.g. lazygit in another tmux pane) ]]
 -- Requires `set -g focus-events on` in tmux.conf for FocusGained to fire on pane switch.
 vim.o.autoread = true

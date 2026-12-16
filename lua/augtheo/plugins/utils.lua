@@ -35,6 +35,50 @@ return {
 	{
 		"trouble.nvim",
 		cmd = { "Trouble" },
+		keys = {
+			{ "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (Trouble)" },
+			{
+				"<leader>xX",
+				"<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+				desc = "Buffer Diagnostics (Trouble)",
+			},
+			{ "<leader>cs", "<cmd>Trouble symbols toggle<cr>", desc = "Symbols (Trouble)" },
+			{
+				"<leader>cS",
+				"<cmd>Trouble lsp toggle<cr>",
+				desc = "LSP references/definitions/... (Trouble)",
+			},
+			{ "<leader>xL", "<cmd>Trouble loclist toggle<cr>", desc = "Location List (Trouble)" },
+			{ "<leader>xQ", "<cmd>Trouble qflist toggle<cr>", desc = "Quickfix List (Trouble)" },
+			{
+				"[q",
+				function()
+					if require("trouble").is_open() then
+						require("trouble").prev({ skip_groups = true, jump = true })
+					else
+						local ok, err = pcall(vim.cmd.cprev)
+						if not ok then
+							vim.notify(err, vim.log.levels.ERROR)
+						end
+					end
+				end,
+				desc = "Previous Trouble/Quickfix Item",
+			},
+			{
+				"]q",
+				function()
+					if require("trouble").is_open() then
+						require("trouble").next({ skip_groups = true, jump = true })
+					else
+						local ok, err = pcall(vim.cmd.cnext)
+						if not ok then
+							vim.notify(err, vim.log.levels.ERROR)
+						end
+					end
+				end,
+				desc = "Next Trouble/Quickfix Item",
+			},
+		},
 		after = function()
 			require("trouble").setup({
 				modes = {
@@ -44,42 +88,13 @@ return {
 				},
 			})
 		end,
-		-- keys = {
-		--         { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>",              desc = "Diagnostics (Trouble)" },
-		--         { "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics (Trouble)" },
-		--         { "<leader>cs", "<cmd>Trouble symbols toggle<cr>",                  desc = "Symbols (Trouble)" },
-		--         { "<leader>cS", "<cmd>Trouble lsp toggle<cr>",                      desc = "LSP references/definitions/... (Trouble)" },
-		--         { "<leader>xL", "<cmd>Trouble loclist toggle<cr>",                  desc = "Location List (Trouble)" },
-		--         { "<leader>xQ", "<cmd>Trouble qflist toggle<cr>",                   desc = "Quickfix List (Trouble)" },
-		--         -- {
-		-- 	"[q",
-		-- 	function()
-		-- 		if require("trouble").is_open() then
-		-- 			require("trouble").prev({ skip_groups = true, jump = true })
-		-- 		else
-		-- 			local ok, err = pcall(vim.cmd.cprev)
-		-- 			if not ok then
-		-- 				vim.notify(err, vim.log.levels.ERROR)
-		-- 			end
-		-- 		end
-		-- 	end,
-		-- 	desc = "Previous Trouble/Quickfix Item",
-		-- },
-		-- {
-		-- 	"]q",
-		-- 	function()
-		-- 		if require("trouble").is_open() then
-		-- 			require("trouble").next({ skip_groups = true, jump = true })
-		-- 		else
-		-- 			local ok, err = pcall(vim.cmd.cnext)
-		-- 			if not ok then
-		-- 				vim.notify(err, vim.log.levels.ERROR)
-		-- 			end
-		-- 		end
-		-- 	end,
-		-- 	desc = "Next Trouble/Quickfix Item",
-		-- },
-		-- },
+	},
+	{
+		"inc-rename.nvim",
+		cmd = "IncRename",
+		after = function()
+			require("inc_rename").setup()
+		end,
 	},
 	-- Finds and lists all of the TODO, HACK, BUG, etc comment
 	-- in your project and loads them into a browsable list.
@@ -101,7 +116,6 @@ return {
 			vim.keymap.set("n", "<leader>xt", "<cmd>Trouble todo toggle<cr>", { desc = "Todo (Trouble)" })
 
 			-- Todo/Fix/Fixme (Trouble)
-			-- Note: You might need to check if 'TODO,FIX,FIXME' is correctly enclosed or passed as a string depending on your plugin configuration, but the common Neovim format is as follows:
 			vim.keymap.set(
 				"n",
 				"<leader>xT",
@@ -109,16 +123,15 @@ return {
 				{ desc = "Todo/Fix/Fixme (Trouble)" }
 			)
 
-			-- Todo (Telescope)
-			vim.keymap.set("n", "<leader>st", "<cmd>TodoTelescope<cr>", { desc = "Todo" })
+			-- Todo (Snacks Picker)
+			vim.keymap.set("n", "<leader>st", function()
+				Snacks.picker.todo_comments()
+			end, { desc = "Todo" })
 
-			-- Todo/Fix/Fixme (Telescope)
-			vim.keymap.set(
-				"n",
-				"<leader>sT",
-				"<cmd>TodoTelescope keywords=TODO,FIX,FIXME<cr>",
-				{ desc = "Todo/Fix/Fixme" }
-			)
+			-- Todo/Fix/Fixme (Snacks Picker)
+			vim.keymap.set("n", "<leader>sT", function()
+				Snacks.picker.todo_comments({ keywords = { "TODO", "FIX", "FIXME" } })
+			end, { desc = "Todo/Fix/Fixme" })
 		end,
 		event = { "BufReadPost", "BufWritePost", "BufNewFile" },
 		keys = {},

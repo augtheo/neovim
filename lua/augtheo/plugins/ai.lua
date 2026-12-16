@@ -19,24 +19,24 @@ return {
 			"ClaudeCodeCloseAllDiffs",
 		},
 		keys = {
-			{ "<leader>ac", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
-			{ "<leader>af", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
-			{ "<leader>ar", "<cmd>ClaudeCode --resume<cr>", desc = "Resume Claude" },
-			{ "<leader>aC", "<cmd>ClaudeCode --continue<cr>", desc = "Continue Claude" },
-			{ "<leader>am", "<cmd>ClaudeCodeSelectModel<cr>", desc = "Select model" },
-			{ "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add buffer" },
-			{ "<leader>as", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Send selection" },
-			{ "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept diff" },
-			{ "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
+			{ "<leader>acc", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
+			{ "<leader>acf", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
+			{ "<leader>acr", "<cmd>ClaudeCode --resume<cr>", desc = "Resume Claude" },
+			{ "<leader>acC", "<cmd>ClaudeCode --continue<cr>", desc = "Continue Claude" },
+			{ "<leader>acm", "<cmd>ClaudeCodeSelectModel<cr>", desc = "Select model" },
+			{ "<leader>acb", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add buffer" },
+			{ "<leader>acs", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Send selection" },
+			{ "<leader>aca", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept diff" },
+			{ "<leader>acd", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
 		},
 		after = function()
 			require("claudecode").setup()
 			vim.api.nvim_create_autocmd("FileType", {
 				pattern = { "NvimTree", "neo-tree", "oil", "minifiles", "netrw", "snacks_picker_list" },
 				callback = function(ev)
-					vim.keymap.set("n", "<leader>as", "<cmd>ClaudeCodeTreeAdd<cr>", {
+					vim.keymap.set("n", "<leader>acs", "<cmd>ClaudeCodeTreeAdd<cr>", {
 						buffer = ev.buf,
-						desc = "Add file",
+						desc = "Add file to Claude",
 					})
 				end,
 			})
@@ -46,18 +46,24 @@ return {
 		"opencode-nvim",
 		for_cat = "ai",
 		keys = {
-			{ "<leader>oa", mode = { "n", "x" }, desc = "Ask OpenCode" },
-			{ "<leader>os", mode = { "n", "x" }, desc = "Select OpenCode" },
+			{ "<leader>aoa", mode = { "n", "x" }, desc = "Ask OpenCode" },
+			{ "<leader>aos", mode = { "n", "x" }, desc = "Select OpenCode" },
+			{ "<leader>aot", mode = { "n", "t" }, desc = "Toggle OpenCode" },
+			{ "go", mode = { "n", "x" }, desc = "Append to OpenCode" },
+			{ "goo", mode = "n", desc = "Append line to OpenCode" },
 		},
 		after = function()
 			vim.g.opencode_opts = {}
 			vim.o.autoread = true
-			vim.keymap.set({ "n", "x" }, "<leader>oa", function()
+			vim.keymap.set({ "n", "x" }, "<leader>aoa", function()
 				require("opencode").ask("@this: ")
 			end, { desc = "Ask OpenCode" })
-			vim.keymap.set({ "n", "x" }, "<leader>os", function()
+			vim.keymap.set({ "n", "x" }, "<leader>aos", function()
 				require("opencode").select()
 			end, { desc = "Select OpenCode" })
+			vim.keymap.set({ "n", "t" }, "<leader>aot", function()
+				require("opencode").toggle()
+			end, { desc = "Toggle OpenCode" })
 			vim.keymap.set({ "n", "x" }, "go", function()
 				return require("opencode").operator("@this ")
 			end, { desc = "Append to OpenCode", expr = true })

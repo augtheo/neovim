@@ -6,9 +6,16 @@ require("lze").load({
 			{ "<F1>", desc = "Debug: Step Into" },
 			{ "<F2>", desc = "Debug: Step Over" },
 			{ "<F3>", desc = "Debug: Step Out" },
-			{ "<leader>b", desc = "Debug: Toggle Breakpoint" },
-			{ "<leader>B", desc = "Debug: Set Breakpoint" },
-			{ "<F7>", desc = "Debug: See last session result." },
+			{ "<F7>", desc = "Debug: Toggle UI" },
+			{ "<leader>dc", desc = "Debug: Start/Continue" },
+			{ "<leader>di", desc = "Debug: Step Into" },
+			{ "<leader>do", desc = "Debug: Step Over" },
+			{ "<leader>dO", desc = "Debug: Step Out" },
+			{ "<leader>db", desc = "Debug: Toggle Breakpoint" },
+			{ "<leader>dB", desc = "Debug: Conditional Breakpoint" },
+			{ "<leader>dr", desc = "Debug: Open REPL" },
+			{ "<leader>du", desc = "Debug: Toggle UI" },
+			{ "<leader>dt", desc = "Debug: Terminate" },
 		},
 		load = function(name)
 			vim.cmd.packadd(name)
@@ -45,14 +52,19 @@ require("lze").load({
 			vim.keymap.set("n", "<F1>", dap.step_into, { desc = "Debug: Step Into" })
 			vim.keymap.set("n", "<F2>", dap.step_over, { desc = "Debug: Step Over" })
 			vim.keymap.set("n", "<F3>", dap.step_out, { desc = "Debug: Step Out" })
-			vim.keymap.set("n", "<leader>b", dap.toggle_breakpoint, { desc = "Debug: Toggle Breakpoint" })
-			vim.keymap.set("n", "<leader>B", function()
-				dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
-			end, { desc = "Debug: Set Breakpoint" })
-			vim.keymap.set("n", "<leader>dr", dap.repl.open, { desc = "Debug: Open REPL" })
+			vim.keymap.set("n", "<F7>", dapui.toggle, { desc = "Debug: Toggle UI" })
 
-			-- Toggle to see last session result
-			vim.keymap.set("n", "<F7>", dapui.toggle, { desc = "Debug: See last session result." })
+			vim.keymap.set("n", "<leader>dc", dap.continue, { desc = "Debug: Start/Continue" })
+			vim.keymap.set("n", "<leader>di", dap.step_into, { desc = "Debug: Step Into" })
+			vim.keymap.set("n", "<leader>do", dap.step_over, { desc = "Debug: Step Over" })
+			vim.keymap.set("n", "<leader>dO", dap.step_out, { desc = "Debug: Step Out" })
+			vim.keymap.set("n", "<leader>db", dap.toggle_breakpoint, { desc = "Debug: Toggle Breakpoint" })
+			vim.keymap.set("n", "<leader>dB", function()
+				dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
+			end, { desc = "Debug: Conditional Breakpoint" })
+			vim.keymap.set("n", "<leader>dr", dap.repl.open, { desc = "Debug: Open REPL" })
+			vim.keymap.set("n", "<leader>du", dapui.toggle, { desc = "Debug: Toggle UI" })
+			vim.keymap.set("n", "<leader>dt", dap.terminate, { desc = "Debug: Terminate" })
 
 			dap.listeners.after.event_initialized["dapui_config"] = dapui.open
 			dap.listeners.before.event_terminated["dapui_config"] = dapui.close

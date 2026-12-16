@@ -3,11 +3,7 @@ local icons = require("augtheo.icons")
 local severity = vim.diagnostic.severity
 
 local config = {
-	virtual_text = {
-		prefix = "",
-		suffix = " ",
-		severity = { min = vim.diagnostic.severity.WARN },
-	},
+	virtual_lines = { current_line = true },
 	-- `vim.diagnostic.config`'s signs table wants `text` keyed by the
 	-- severity constant (vim.diagnostic.severity.*). It does not read
 	-- legacy `sign_define`-registered signs at all, so without this,

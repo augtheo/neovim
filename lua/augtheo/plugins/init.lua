@@ -1,5 +1,4 @@
 nixInfo.lze.load({
-	{ import = "augtheo.plugins.alpha" },
 	{ import = "augtheo.plugins.colorschemes" },
 	{ import = "augtheo.plugins.colorful-winsep" },
 	{ import = "augtheo.plugins.completion" },
@@ -12,7 +11,6 @@ nixInfo.lze.load({
 	{ import = "augtheo.plugins.git" },
 	{ import = "augtheo.plugins.noice" },
 	{ import = "augtheo.plugins.snacks" },
-	{ import = "augtheo.plugins.telescope" },
 	{ import = "augtheo.plugins.treesitter" },
 	{ import = "augtheo.plugins.utils" },
 	{ import = "augtheo.plugins.which-key" },

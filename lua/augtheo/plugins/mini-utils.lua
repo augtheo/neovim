@@ -2,7 +2,11 @@ return {
 	{
 		"mini.bracketed",
 		after = function()
-			require("mini.bracketed").setup()
+			require("mini.bracketed").setup({
+				file = { suffix = "" },
+				quickfix = { suffix = "" },
+				treesitter = { suffix = "" },
+			})
 		end,
 		for_cat = "general",
 		event = "DeferredUIEnter",

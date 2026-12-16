@@ -12,27 +12,28 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			vim.keymap.set("n", keys, func, { buffer = bufnr, desc = desc })
 		end
 
-		nmap("<leader>rn", vim.lsp.buf.rename, "[R]e[n]ame")
+		vim.keymap.set("n", "<leader>cr", function()
+			return ":IncRename " .. vim.fn.expand("<cword>")
+		end, { buffer = bufnr, expr = true, desc = "LSP: [C]ode [R]ename" })
 		nmap("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
 
 		nmap("gd", vim.lsp.buf.definition, "[G]oto [D]efinition")
 		nmap("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
+		nmap("gy", vim.lsp.buf.type_definition, "[G]oto T[y]pe Definition")
 		nmap("K", vim.lsp.buf.hover, "Hover Documentation")
-		nmap("<C-k>", vim.lsp.buf.signature_help, "Signature Documentation")
 
-		nmap("<leader>D", vim.lsp.buf.type_definition, "Type [D]efinition")
 		nmap("gr", function()
 			Snacks.picker.lsp_references()
 		end, "[G]oto [R]eferences")
 		nmap("gI", function()
 			Snacks.picker.lsp_implementations()
 		end, "[G]oto [I]mplementation")
-		nmap("<leader>ds", function()
+		nmap("<leader>ss", function()
 			Snacks.picker.lsp_symbols()
-		end, "[D]ocument [S]ymbols")
-		nmap("<leader>ws", function()
+		end, "[S]earch Document [S]ymbols")
+		nmap("<leader>sS", function()
 			Snacks.picker.lsp_workspace_symbols()
-		end, "[W]orkspace [S]ymbols")
+		end, "[S]earch Workspace [S]ymbols")
 
 		-- See `:help K` for why this keymap
 

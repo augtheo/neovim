@@ -93,26 +93,59 @@ return {
 					-- and should return true of false
 					include_surrounding_whitespace = false,
 				},
+				move = {
+					set_jumps = true,
+				},
 			})
 
-			-- keymaps
-			-- You can use the capture groups defined in `textobjects.scm`
+			local select = require("nvim-treesitter-textobjects.select")
+			local move = require("nvim-treesitter-textobjects.move")
+			local swap = require("nvim-treesitter-textobjects.swap")
+
+			-- select
 			vim.keymap.set({ "x", "o" }, "am", function()
-				require("nvim-treesitter-textobjects.select").select_textobject("@function.outer", "textobjects")
-			end)
+				select.select_textobject("@function.outer", "textobjects")
+			end, { desc = "Around function" })
 			vim.keymap.set({ "x", "o" }, "im", function()
-				require("nvim-treesitter-textobjects.select").select_textobject("@function.inner", "textobjects")
-			end)
+				select.select_textobject("@function.inner", "textobjects")
+			end, { desc = "Inside function" })
 			vim.keymap.set({ "x", "o" }, "ac", function()
-				require("nvim-treesitter-textobjects.select").select_textobject("@class.outer", "textobjects")
-			end)
+				select.select_textobject("@class.outer", "textobjects")
+			end, { desc = "Around class" })
 			vim.keymap.set({ "x", "o" }, "ic", function()
-				require("nvim-treesitter-textobjects.select").select_textobject("@class.inner", "textobjects")
-			end)
-			-- You can also use captures from other query groups like `locals.scm`
+				select.select_textobject("@class.inner", "textobjects")
+			end, { desc = "Inside class" })
 			vim.keymap.set({ "x", "o" }, "as", function()
-				require("nvim-treesitter-textobjects.select").select_textobject("@local.scope", "locals")
-			end)
+				select.select_textobject("@local.scope", "locals")
+			end, { desc = "Around scope" })
+
+			-- move
+			vim.keymap.set({ "n", "x", "o" }, "]f", function()
+				move.goto_next_start("@function.outer", "textobjects")
+			end, { desc = "Next function start" })
+			vim.keymap.set({ "n", "x", "o" }, "[f", function()
+				move.goto_previous_start("@function.outer", "textobjects")
+			end, { desc = "Previous function start" })
+			vim.keymap.set({ "n", "x", "o" }, "]F", function()
+				move.goto_next_end("@function.outer", "textobjects")
+			end, { desc = "Next function end" })
+			vim.keymap.set({ "n", "x", "o" }, "[F", function()
+				move.goto_previous_end("@function.outer", "textobjects")
+			end, { desc = "Previous function end" })
+			vim.keymap.set({ "n", "x", "o" }, "]a", function()
+				move.goto_next_start("@parameter.inner", "textobjects")
+			end, { desc = "Next parameter" })
+			vim.keymap.set({ "n", "x", "o" }, "[a", function()
+				move.goto_previous_start("@parameter.inner", "textobjects")
+			end, { desc = "Previous parameter" })
+
+			-- swap
+			vim.keymap.set("n", "g>", function()
+				swap.swap_next("@parameter.inner")
+			end, { desc = "Swap with next parameter" })
+			vim.keymap.set("n", "g<", function()
+				swap.swap_previous("@parameter.inner")
+			end, { desc = "Swap with previous parameter" })
 
 			-- NOTE: for more textobjects options, see the following link.
 			-- This template is using the new `main` branch of the repo.

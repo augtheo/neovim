@@ -63,7 +63,7 @@ return {
 					gitsigns = true,
 					mini = { enabled = true },
 					noice = true,
-					telescope = { enabled = true },
+					snacks = { enabled = true },
 					treesitter = true,
 					which_key = true,
 					lsp_trouble = true,

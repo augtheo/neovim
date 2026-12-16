@@ -277,7 +277,6 @@ inputs:
     data = with pkgs.vimPlugins; [
       snacks-nvim
       nvim-lspconfig
-      nvim-surround
       vim-startuptime
       blink-cmp
       blink-compat
@@ -286,13 +285,13 @@ inputs:
       colorful-menu-nvim
       mini-files
       mini-icons
-      alpha-nvim
       lualine-nvim
 
       mini-surround
       mini-align
       mini-bracketed
       noice-nvim
+      inc-rename-nvim
       which-key-nvim
       persistence-nvim
       todo-comments-nvim
@@ -311,9 +310,6 @@ inputs:
       #     lua
       #   ]
       # ))
-      telescope-fzf-native-nvim
-      telescope-ui-select-nvim
-      telescope-nvim
     ];
   };
 
