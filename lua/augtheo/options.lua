@@ -4,8 +4,8 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- allow .nvim.lua in current dir and parents (project config)
-vim.o.exrc = false -- can be toggled off in that file to stop it from searching further
+-- disallow .nvim.lua project configs in current dir and parents
+vim.o.exrc = false
 
 -- Sets how neovim will display certain whitespace characters in the editor.
 --  See `:help 'list'`
@@ -68,9 +68,6 @@ vim.opt.termguicolors = true -- set term gui colors (most terminals support this
 -- Decrease update time
 vim.o.updatetime = 250
 vim.o.timeoutlen = 300
-
--- Set completeopt to have a better completion experience
-vim.o.completeopt = "menu,preview,noselect"
 
 vim.opt.cursorline = true -- highlight the current line
 vim.o.winborder = "single"

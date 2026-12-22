@@ -28,7 +28,6 @@ return {
 				return true
 			end
 
-			local installable_parsers = require("nvim-treesitter").get_available()
 			vim.api.nvim_create_autocmd("FileType", {
 				callback = function(args)
 					local buf, filetype = args.buf, args.match
@@ -37,14 +36,7 @@ return {
 						return
 					end
 
-					if not treesitter_try_attach(buf, language) then
-						if vim.tbl_contains(installable_parsers, language) then
-							-- not already installed, so try to install them via nvim-treesitter if possible
-							require("nvim-treesitter").install(language):await(function()
-								treesitter_try_attach(buf, language)
-							end)
-						end
-					end
+					treesitter_try_attach(buf, language)
 				end,
 			})
 		end,

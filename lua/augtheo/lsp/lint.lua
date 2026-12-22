@@ -5,13 +5,17 @@ require("lze").load({
 		event = "FileType",
 		after = function(_)
 			local languages = require("augtheo.languages")
-			require("lint").linters_by_ft = languages.get_linters_by_ft()
+			local lint = require("lint")
+			lint.linters_by_ft = languages.get_linters_by_ft()
 
-			vim.api.nvim_create_autocmd({ "BufWritePost" }, {
+			vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "InsertLeave" }, {
+				group = vim.api.nvim_create_augroup("UserLint", { clear = true }),
 				callback = function()
-					require("lint").try_lint()
+					lint.try_lint()
 				end,
 			})
+
+			lint.try_lint()
 		end,
 	},
 })

@@ -18,14 +18,11 @@ return {
 		dep_of = { "blink.cmp" },
 		after = function(_)
 			local luasnip = require("luasnip")
-			require("luasnip.loaders.from_vscode").lazy_load()
 			luasnip.config.setup({})
 
-			local ls = require("luasnip")
-
 			vim.keymap.set({ "i", "s" }, "<M-n>", function()
-				if ls.choice_active() then
-					ls.change_choice(1)
+				if luasnip.choice_active() then
+					luasnip.change_choice(1)
 				end
 			end)
 		end,

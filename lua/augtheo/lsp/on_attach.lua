@@ -20,9 +20,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		nmap("gd", vim.lsp.buf.definition, "[G]oto [D]efinition")
 		nmap("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
 		nmap("gy", vim.lsp.buf.type_definition, "[G]oto T[y]pe Definition")
-		nmap("K", vim.lsp.buf.hover, "Hover Documentation")
 
-		nmap("gr", function()
+		nmap("grr", function()
 			Snacks.picker.lsp_references()
 		end, "[G]oto [R]eferences")
 		nmap("gI", function()
@@ -34,8 +33,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		nmap("<leader>sS", function()
 			Snacks.picker.lsp_workspace_symbols()
 		end, "[S]earch Workspace [S]ymbols")
-
-		-- See `:help K` for why this keymap
 
 		-- Lesser used LSP functionality
 		nmap("<leader>wa", vim.lsp.buf.add_workspace_folder, "[W]orkspace [A]dd Folder")

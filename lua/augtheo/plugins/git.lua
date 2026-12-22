@@ -35,14 +35,13 @@ return {
 					end, "Reset hunk")
 					map("n", "<leader>ghS", gs.stage_buffer, "Stage buffer")
 					map("n", "<leader>ghR", gs.reset_buffer, "Reset buffer")
-					map("n", "<leader>ghu", gs.undo_stage_hunk, "Undo stage hunk")
 					map("n", "<leader>ghp", gs.preview_hunk, "Preview hunk")
 					map("n", "<leader>ghb", function()
 						gs.blame_line({ full = true })
 					end, "Blame line")
 					map("n", "<leader>ghd", gs.diffthis, "Diff this")
 					map("n", "<leader>gtb", gs.toggle_current_line_blame, "Toggle line blame")
-					map("n", "<leader>gtd", gs.toggle_deleted, "Toggle deleted")
+					map("n", "<leader>gtd", gs.preview_hunk_inline, "Preview hunk inline")
 				end,
 			})
 		end,

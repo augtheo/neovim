@@ -48,7 +48,8 @@ return {
 		keys = {
 			{ "<leader>aoa", mode = { "n", "x" }, desc = "Ask OpenCode" },
 			{ "<leader>aos", mode = { "n", "x" }, desc = "Select OpenCode" },
-			{ "<leader>aot", mode = { "n", "t" }, desc = "Toggle OpenCode" },
+			{ "<leader>aot", mode = "n", desc = "Toggle OpenCode" },
+			{ "<C-.>", mode = { "n", "t" }, desc = "Toggle OpenCode" },
 			{ "go", mode = { "n", "x" }, desc = "Append to OpenCode" },
 			{ "goo", mode = "n", desc = "Append line to OpenCode" },
 		},
@@ -61,7 +62,10 @@ return {
 			vim.keymap.set({ "n", "x" }, "<leader>aos", function()
 				require("opencode").select()
 			end, { desc = "Select OpenCode" })
-			vim.keymap.set({ "n", "t" }, "<leader>aot", function()
+			vim.keymap.set("n", "<leader>aot", function()
+				require("opencode").toggle()
+			end, { desc = "Toggle OpenCode" })
+			vim.keymap.set({ "n", "t" }, "<C-.>", function()
 				require("opencode").toggle()
 			end, { desc = "Toggle OpenCode" })
 			vim.keymap.set({ "n", "x" }, "go", function()

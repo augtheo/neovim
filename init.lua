@@ -5,9 +5,8 @@ require("augtheo.autocommands")
 require("augtheo.options")
 require("augtheo.keymaps")
 
--- TODO: WTF do these options do?
-vim.g.netrw_liststyle = 0
-vim.g.netrw_banner = 0
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
 
 require("augtheo.plugins")
 
